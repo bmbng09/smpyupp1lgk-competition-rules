@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Classmeet 2026 | SMP Yuppentek 1 Legok</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <style>
+
+.swal2-popup{border:1px solid var(--line)}
+.swal2-confirm{color:#111!important;font-weight:600!important}
+.kt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-top:8px;background:#0d1230;border-radius:6px;text-align:left}
+.kt small{display:block;color:var(--mut)}
+.kt a{background:var(--yl);color:#111;padding:6px 12px;border-radius:5px;font-weight:600;text-decoration:none;white-space:nowrap}
+
 /* ===== 1. TEMA: ubah warna di sini ===== */
 :root{--bg:#0a0e27;--card:#141a3d;--line:#252d5c;--cy:#19e0e6;--yl:#ffd23f;--tx:#e8ecff;--mut:#8c97c9}
 *{box-sizing:border-box;margin:0}
@@ -107,6 +116,26 @@ footer button{background:none;border:0;color:var(--mut);text-decoration:underlin
 <div id="adm"><span>Mode panitia aktif. Isi skor lalu tekan tombol kuning untuk pemenang.</span><button class="btn" onclick="logout()">Keluar</button></div>
 
 <script>
+
+/* ===== 11B. POPUP KONTAK PANITIA (edit nama dan nomor di sini) ===== */
+const KONTAK = [
+ ['Haikal','+62 822-1315-2049'],
+ ['Keyra','+62 857-8175-4992'],
+ ['Khadafi','+62 831-4130-8700']
+];
+function kontak(){
+  if(sessionStorage.kt) return; // hapus 2 baris ini kalau popup mau muncul di setiap refresh
+  sessionStorage.kt='1';
+  Swal.fire({
+    title:'Hubungi Panitia',
+    background:'#141a3d', color:'#e8ecff',
+    confirmButtonColor:'#ffd23f', confirmButtonText:'Mengerti',
+    html:'<p>Untuk pengumpulan nama peserta atau keperluan lain, hubungi salah satu panitia berikut.</p>'+
+      KONTAK.map(([n,t])=>`<div class="kt"><div><b>${n}</b><small>${t}</small></div><a href="https://wa.me/${t.replace(/\D/g,'')}" target="_blank" rel="noopener">Chat WA</a></div>`).join('')
+  });
+}
+kontak();
+
 /* ===== 7. KONFIGURASI =====
    SUPABASE: isi dua baris ini setelah bikin project (lihat panduan). Kalau kosong, data hanya disimpan di browser. */
 const SB_URL = 'https://lfjavakerismwjozqqge.supabase.co'; // contoh: 'https://abcdxyz.supabase.co'
