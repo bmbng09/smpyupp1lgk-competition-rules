@@ -160,16 +160,30 @@ const RULES = {
 /* ===== 8. DATA (jangan diubah kecuali paham) ===== */
 let S = {}, A = sessionStorage.adm === '1';
 const $ = id => document.getElementById(id);
-const H = () => ({apikey:SB_KEY, Authorization:'Bearer '+SB_KEY, 'Content-Type':'application/json'});
+const H = () => SB_KEY.startsWith('eyJ') ? {apikey:SB_KEY, Authorization:'Bearer '+SB_KEY, 'Content-Type':'application/json'} : {apikey:SB_KEY, 'Content-Type':'application/json'};
 async function load(){
   try{
-    if(SB_URL){const r=await fetch(SB_URL+'/rest/v1/classmeet?id=eq.main&select=data',{headers:H()});const j=await r.json();S=(j[0]&&j[0].data)||{};}
-    else S=JSON.parse(localStorage.cm||'{}');
-  }catch(e){S=JSON.parse(localStorage.cm||'{}');}
+    if(SB_URL){
+      const r=await fetch(SB_URL+'/rest/v1/classmeet?id=eq.main&select=data',{headers:H()});
+      if(!r.ok) throw new Error(await r.text());
+      const j=await r.json();
+      S=(j[0]&&j[0].data)||{};
+    } else S=JSON.parse(localStorage.cm||'{}');
+  }catch(e){
+    console.error('Load gagal:',e);
+    S=JSON.parse(localStorage.cm||'{}');
+  }
 }
 async function save(){
   localStorage.cm=JSON.stringify(S);
-  if(SB_URL) try{await fetch(SB_URL+'/rest/v1/classmeet',{method:'POST',headers:{...H(),Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:'main',data:S})});}catch(e){alert('Gagal menyimpan ke server. Cek koneksi.');}
+  if(!SB_URL) return;
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/classmeet',{method:'POST',headers:{...H(),Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:'main',data:S})});
+    if(!r.ok) throw new Error(await r.text());
+  }catch(e){
+    console.error('Simpan gagal:',e);
+    alert('Gagal menyimpan ke server: '+e.message);
+  }
 }
 function set(k,v){
   if(v===''||v==null) delete S[k]; else S[k]=(k.endsWith('.w')||isNaN(v))?v:+v;
