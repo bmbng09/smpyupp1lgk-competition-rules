@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classmeet 2026 | SMP Yuppentek 1 Legok</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. TEMA: ubah warna di sini ===== */
+:root{--bg:#0a0e27;--card:#141a3d;--line:#252d5c;--cy:#19e0e6;--yl:#ffd23f;--tx:#e8ecff;--mut:#8c97c9}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 Barlow,system-ui,sans-serif;padding-bottom:40px}
+.top{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#070a1e;border-bottom:1px solid var(--line)}
+.top img{height:34px}.top b{display:block;line-height:1.1}.top small{color:var(--mut)}
+.hero{text-align:center;padding:34px 16px 24px;background:radial-gradient(ellipse at 50% 0,#12708a66,transparent 70%)}
+.hero h1{font:italic 800 clamp(48px,16vw,92px)/.95 'Barlow Condensed',sans-serif;background:linear-gradient(#5ff3f7,#0fb5c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:8px;color:var(--mut)}
+#cd{display:flex;gap:10px;justify-content:center;margin-top:18px;font-weight:600;color:var(--yl)}
+#cd div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-width:74px}
+#cd b{display:block;font:italic 800 32px 'Barlow Condensed',sans-serif;color:var(--tx)}
+#tabs{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;background:#070a1e;border-bottom:2px solid var(--yl)}
+#tabs button{flex:1 0 auto;padding:13px 18px;background:none;border:0;color:var(--mut);font:600 15px Barlow,sans-serif}
+#tabs button.on{background:var(--yl);color:#111}
+main{max-width:900px;margin:auto;padding:16px}
+section{display:none}section.on{display:block}
+h2{font:italic 800 30px 'Barlow Condensed',sans-serif;color:var(--cy);margin:6px 0 12px}
+h4{font-weight:600;color:var(--yl);margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.poster{width:100%;border-radius:8px;display:block;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}
+.sub{display:flex;gap:8px;margin-bottom:12px}
+.sub button,.btn{padding:8px 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:600 14px Barlow,sans-serif}
+.sub button.on,.btn.y{background:var(--yl);color:#111;border-color:var(--yl)}
+.br{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px}
+.col{flex:0 0 220px;display:flex;flex-direction:column;justify-content:space-around}
+.mc,.gc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.mc small{color:var(--mut)}
+.tr{display:flex;align-items:center;gap:6px;padding:6px 8px;margin-top:5px;background:#0d1230;border-radius:5px;border-left:3px solid transparent}
+.tr span{flex:1}.tr i{color:var(--mut)}.tr b{min-width:24px;text-align:right}
+.tr.win{border-left-color:var(--cy);background:#0f2a45}.tr.win span{color:var(--cy);font-weight:600}
+.tr input{width:56px;padding:5px;background:#070a1e;color:var(--tx);border:1px solid var(--line);border-radius:4px}
+.tr button{border:0;border-radius:4px;background:var(--yl);padding:5px 9px;font-weight:600}
+.gh{display:flex;justify-content:space-between;align-items:center}
+.tag{background:var(--cy);color:#04262b;border-radius:4px;padding:1px 8px;font-size:12px;font-weight:600}
+.adv{margin-top:8px;color:var(--yl);font-weight:600}
+.gg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+summary{padding:13px 14px;font-weight:600;color:var(--yl);cursor:pointer}
+details ul{padding:0 14px 12px 34px}details li{margin-bottom:4px}details p{padding:0 14px 6px;color:var(--mut)}
+#adm{position:fixed;left:0;right:0;bottom:0;background:var(--yl);color:#111;padding:8px 14px;font-weight:600;display:none;justify-content:space-between}
+footer{text-align:center;color:var(--mut);margin-top:24px;font-size:13px}
+footer button{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <!-- LOGO: taruh file logo.png sejajar dengan index.html. Ganti nama file di bawah kalau beda -->
+  <img src="log.png" alt="" onerror="this.remove()">
+  <img src="osis.jpg" alt="" onerror="this.remove()">
+  <div><b>SMP YUPPENTEK 1 LEGOK</b><small>OSIS | Classmeet 2026</small></div>
+</header>
+
+<div class="hero">
+  <h1>CLASSMEET</h1>
+  <p>14-16 Desember 2026, bersama Pemilihan Ketua dan Wakil Ketua OSIS</p>
+  <div id="cd"></div>
+</div>
+
+<nav id="tabs">
+  <button data-t="home" class="on">Beranda</button>
+  <button data-t="voli">Voli</button>
+  <button data-t="ff">Free Fire</button>
+  <button data-t="bb">Bola Berantai</button>
+  <button data-t="aturan">Peraturan</button>
+</nav>
+
+<main>
+  <!-- ===== 2. BERANDA ===== -->
+  <section id="t-home" class="on">
+    <!-- POSTER: taruh Classmeet.png sejajar dengan index.html -->
+    <img class="poster" src="Classmeet.png" alt="Poster Classmeet dan Pemilihan Ketua dan Wakil Ketua OSIS">
+    <h2>Jadwal</h2>
+    <div class="card"><table id="jadwal"></table></div>
+    <h2>Pemilihan Ketua dan Wakil Ketua OSIS</h2>
+    <div class="card" id="osis"></div>
+  </section>
+
+  <!-- ===== 3. VOLI ===== -->
+  <section id="t-voli">
+    <h2>Bagan Voli</h2>
+    <div class="sub"><button class="on" data-v="vp">Putra</button><button data-v="vi">Putri</button></div>
+    <div id="vp"></div><div id="vi" hidden></div>
+  </section>
+
+  <!-- ===== 4. FREE FIRE ===== -->
+  <section id="t-ff"><h2>Bagan Free Fire</h2><div id="ffb"></div></section>
+
+  <!-- ===== 5. BOLA BERANTAI ===== -->
+  <section id="t-bb"><h2>Bagan Misi Bola Berantai</h2><div id="bbb"></div></section>
+
+  <!-- ===== 6. PERATURAN ===== -->
+  <section id="t-aturan"><h2>Peraturan Lomba</h2><div id="rules"></div></section>
+</main>
+
+<footer>Classmeet 2026 SMP Yuppentek 1 Legok<br><button onclick="login()">Mode panitia</button></footer>
+<div id="adm"><span>Mode panitia aktif. Isi skor lalu tekan tombol kuning untuk pemenang.</span><button class="btn" onclick="logout()">Keluar</button></div>
+
+<script>
+/* ===== 7. KONFIGURASI =====
+   SUPABASE: isi dua baris ini setelah bikin project (lihat panduan). Kalau kosong, data hanya disimpan di browser. */
+const SB_URL = 'https://lfjavakerismwjozqqge.supabase.co/rest/v1/'; // contoh: 'https://abcdxyz.supabase.co'
+const SB_KEY = 'sb_publishable_873G4xNuHsMciHSZhvx-9Q_pv60Dtsp'; // anon public key
+const PIN = '999888'; // PIN mode panitia
+
+const TEAMS = ['7A','7B','7C','7D','8A','8B','8C','9A','9B'];
+// Bagan voli: [id, babak, tim A, tim B]. "W:m4" artinya pemenang match 4
+const VM = [
+ ['m1','Penyisihan','7A','9B'],['m2','Penyisihan','7B','8A'],['m3','Penyisihan','7C','8B'],['m4','Penyisihan','7D','9A'],
+ ['m5','Penyisihan','8C','W:m4'],
+ ['m6','Semifinal','W:m1','W:m2'],['m7','Semifinal','W:m3','W:m5'],
+ ['m8','Final','W:m6','W:m7']
+];
+// Grup Free Fire dan Bola Berantai
+const GROUPS = {g1:['7A','9B','7B'], g2:['8A','7C','8B'], g3:['7D','9A','8C']};
+const GDAY = {
+ ff:{g1:'H-1 (14 Des)', g2:'H-2 (15 Des)', g3:'H-2 (15 Des)', f:'H-3 (16 Des)'},
+ bb:{g1:'H-3 (16 Des)', g2:'H-3 (16 Des)', g3:'H-3 (16 Des)', f:'H-3 (16 Des)'}
+};
+// Jadwal di Beranda: [lomba, hari, keterangan]
+const JADWAL = [
+ ['Voli putra dan putri','14-16 Des','Jadwal tiap pertandingan diumumkan panitia'],
+ ['Free Fire','14 Des','Grup 1: 7A, 9B, 7B'],
+ ['Free Fire','15 Des','Grup 2: 8A, 7C, 8B dan Grup 3: 7D, 9A, 8C'],
+ ['Free Fire','16 Des','Final, tiga pemenang grup'],
+ ['Misi Bola Berantai','16 Des','Semua grup dan final dimainkan hari ini']
+];
+// Info pemilihan OSIS: edit teks di sini
+const OSIS = [
+ 'Pemilihan Ketua dan Wakil Ketua OSIS berlangsung bersamaan dengan Classmeet, 14-16 Desember 2026.',
+ 'Jadwal, lokasi, dan tata cara pemilihan akan diumumkan panitia.'
+];
+// Peraturan: edit isi di sini
+const RULES = {
+ 'Voli putra dan putri': [
+  ['Umum',['Satu tim bermain dengan 6 pemain di lapangan, pemain cadangan sesuai ketentuan panitia.','Memakai sistem rally point. Tim yang menang reli mendapat 1 poin dan hak servis.','Maksimal 3 sentuhan per tim sebelum bola dikirim ke lapangan lawan (blok tidak dihitung).','Pemain tidak boleh menyentuh net dan tidak boleh memukul bola dua kali berturut-turut.','Tim yang merebut servis wajib rotasi searah jarum jam.','Bola yang jatuh di garis dihitung masuk. Bola di luar garis dihitung out.','Setiap tim boleh meminta 1 time-out per set.','Keputusan wasit bersifat final. Semua pemain wajib bermain sportif.']],
+  ['Putra',['Penyisihan dan semifinal: 2 set, tiap set sampai 25 poin dengan selisih minimal 2 poin.','Final: 3 set, tiap set sampai 25 poin dengan selisih minimal 2 poin. Tim yang menang 2 set menjadi juara.','Jika skor set 1-1 di penyisihan atau semifinal, dimainkan set penentu singkat sampai 15 poin dengan selisih minimal 2 poin.']],
+  ['Putri',['Penyisihan dan semifinal: 2 set, tiap set sampai 15 poin dengan selisih minimal 2 poin.','Final: 3 set, tiap set sampai 15 poin dengan selisih minimal 2 poin. Tim yang menang 2 set menjadi juara.','Jika skor set 1-1 di penyisihan atau semifinal, dimainkan set penentu singkat sampai 10 poin dengan selisih minimal 2 poin.']]
+ ],
+ 'Free Fire': [
+  ['Ketentuan',['Setiap kelas hanya boleh mengirim 1 tim (cewek atau cowok).','Setiap tim terdiri dari 4 pemain.','Peserta wajib memakai akun Free Fire masing-masing.','Peserta wajib memakai kuota masing-masing.','Mode permainan Battle Royale.','Pemain wajib masuk room sesuai jadwal yang ditentukan panitia.','Pemain dilarang keluar dari pertandingan dengan sengaja.','Dilarang memakai cheat, joki, atau aplikasi pihak ketiga yang memberi keuntungan tidak adil.','Dilarang menghina, berkata kasar, atau toxic kepada peserta.','Dilarang mengganggu jalannya pertandingan.','Dilarang memakai pemain pengganti tanpa persetujuan panitia.','Tim yang terbukti memakai cheat didiskualifikasi.']],
+  ['Sistem poin (draft, panitia boleh mengubah)',['Poin posisi: Top 1 = 12, Top 2 = 9, Top 3 = 8, Top 4 = 7, Top 5 = 6, Top 6 = 5, Top 7 = 4, Top 8 = 3, Top 9 = 2, Top 10 = 1, lainnya 0.','Setiap kill bernilai 1 poin.','Jumlah ronde per sesi ditentukan panitia, poin dijumlahkan.','Pemenang grup adalah tim dengan total poin tertinggi dan lanjut ke final.','Jika seri, tim dengan kill terbanyak menang. Jika masih seri, dilihat poin ronde terakhir.']]
+ ],
+ 'Misi Bola Berantai': [
+  ['Ketentuan',['1 orang sebagai pelempar: bertugas melempar bola dengan mata tertutup.','4 orang sebagai penangkap: bertugas menangkap bola yang dilempar dan memasukkannya ke dalam besek.','Pelempar tidak boleh membuka penutup mata selama permainan berlangsung.','Pelempar hanya boleh melempar bola setelah aba-aba dari panitia.','Setiap kelompok diberi waktu 2 menit.','Peserta yang memegang besek harus menangkap bola memakai besek, bukan tangan.','Peserta yang memegang besek boleh bergerak untuk membantu menangkap bola.']],
+  ['Penilaian (draft, panitia boleh mengubah)',['Pemenang adalah kelompok dengan bola terbanyak di dalam besek saat 2 menit berakhir.','Bola yang tidak masuk besek atau ditangkap memakai tangan tidak dihitung.','Jika seri, dimainkan babak tambahan 1 menit.']]
+ ]
+};
+
+/* ===== 8. DATA (jangan diubah kecuali paham) ===== */
+let S = {}, A = sessionStorage.adm === '1';
+const $ = id => document.getElementById(id);
+const H = () => ({apikey:SB_KEY, Authorization:'Bearer '+SB_KEY, 'Content-Type':'application/json'});
+async function load(){
+  try{
+    if(SB_URL){const r=await fetch(SB_URL+'/rest/v1/classmeet?id=eq.main&select=data',{headers:H()});const j=await r.json();S=(j[0]&&j[0].data)||{};}
+    else S=JSON.parse(localStorage.cm||'{}');
+  }catch(e){S=JSON.parse(localStorage.cm||'{}');}
+}
+async function save(){
+  localStorage.cm=JSON.stringify(S);
+  if(SB_URL) try{await fetch(SB_URL+'/rest/v1/classmeet',{method:'POST',headers:{...H(),Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:'main',data:S})});}catch(e){alert('Gagal menyimpan ke server. Cek koneksi.');}
+}
+function set(k,v){
+  if(v===''||v==null) delete S[k]; else S[k]=(k.endsWith('.w')||isNaN(v))?v:+v;
+  save(); render();
+}
+
+/* ===== 9. BAGAN VOLI ===== */
+const tm=(G,r)=>r.startsWith('W:')?(S[G+'.'+r.slice(2)+'.w']||null):r;
+const lbl=r=>r.startsWith('W:')?'Pemenang Match '+r.slice(3):r;
+function matchCard(G,m){
+  const [id,,ra,rb]=m, w=S[G+'.'+id+'.w'];
+  const rows=[ra,rb].map((r,i)=>{
+    const t=tm(G,r), s=i?'b':'a', sc=S[G+'.'+id+'.'+s];
+    const ctl=A?(t?`<input type="number" min="0" value="${sc??''}" onchange="set('${G}.${id}.${s}',this.value)"><button onclick="set('${G}.${id}.w','${t}')">Menang</button>`:''):`<b>${sc??'-'}</b>`;
+    return `<div class="tr ${w&&w===t?'win':''}"><span>${t||'<i>'+lbl(r)+'</i>'}</span>${ctl}</div>`;
+  }).join('');
+  return `<div class="mc"><small>Match ${id.slice(1)}</small>${rows}${A&&w?`<button class="btn" style="margin-top:8px" onclick="set('${G}.${id}.w','')">Reset pemenang</button>`:''}</div>`;
+}
+function voli(G){
+  const champ=S[G+'.m8.w'];
+  return '<div class="br">'+['Penyisihan','Semifinal','Final'].map(r=>`<div class="col"><h4>${r}</h4>${VM.filter(m=>m[1]==r).map(m=>matchCard(G,m)).join('')}</div>`).join('')+'</div>'+(champ?`<div class="card"><h4>Juara</h4><h2>${champ}</h2></div>`:'');
+}
+
+/* ===== 10. BAGAN GRUP (Free Fire dan Bola Berantai) ===== */
+function leader(G,gid){
+  const ts=GROUPS[gid], v=ts.map(t=>S[G+'.'+gid+'.'+t]);
+  if(v.some(x=>x===undefined)) return null;
+  const mx=Math.max(...v), l=ts.filter((t,i)=>v[i]===mx);
+  return l.length===1?l[0]:null;
+}
+function scoreRow(key,name,win,hint){
+  const v=S[key];
+  const c=A?`<input type="number" min="0" value="${v??''}" onchange="set('${key}',this.value)">`:`<b>${v??'-'}</b>`;
+  return `<div class="tr ${win?'win':''}"><span>${name||'<i>'+hint+'</i>'}</span>${c}</div>`;
+}
+function groups(G){
+  const unit=G==='ff'?'poin':'bola';
+  let h='<p style="color:var(--mut);margin-bottom:10px">Skor di sini berisi '+(G==='ff'?'total poin':'jumlah bola masuk besek')+'. Pemenang tiap grup lanjut ke final.</p><div class="gg">';
+  for(const gid in GROUPS){
+    const l=leader(G,gid);
+    h+=`<div class="gc"><div class="gh"><h4>Grup ${gid.slice(1)}</h4><span class="tag">${GDAY[G][gid]}</span></div>`+GROUPS[gid].map(t=>scoreRow(G+'.'+gid+'.'+t,t,l===t)).join('')+(l?`<div class="adv">Lanjut ke final: ${l}</div>`:'')+'</div>';
+  }
+  h+='</div>';
+  const f=['g1','g2','g3'].map(gid=>[gid,leader(G,gid)]);
+  const vals=f.map(([gid])=>S[G+'.f.'+gid]);
+  let champ=null;
+  if(vals.every(x=>x!==undefined)){const mx=Math.max(...vals),w=f.filter((x,i)=>vals[i]===mx);if(w.length===1)champ=w[0][1];}
+  h+=`<div class="gc"><div class="gh"><h4>Final</h4><span class="tag">${GDAY[G].f}</span></div>`+f.map(([gid,t])=>scoreRow(G+'.f.'+gid,t,champ&&champ===t,'Pemenang Grup '+gid.slice(1))).join('')+(champ?`<div class="adv">Juara: ${champ}</div>`:'')+'</div>';
+  return h;
+}
+
+/* ===== 11. RENDER DAN INTERAKSI ===== */
+function render(){
+  $('vp').innerHTML=voli('vp'); $('vi').innerHTML=voli('vi');
+  $('ffb').innerHTML=groups('ff'); $('bbb').innerHTML=groups('bb');
+  $('adm').style.display=A?'flex':'none';
+}
+function login(){ if(prompt('Masukkan PIN panitia')===PIN){A=true;sessionStorage.adm='1';render();} else alert('PIN salah.'); }
+function logout(){ A=false; sessionStorage.adm=''; render(); }
+function cd(){
+  const s=new Date('2026-12-14T07:00:00+07:00'), e=new Date('2026-12-16T23:59:59+07:00'), n=new Date();
+  let h;
+  if(n>e) h='Classmeet telah selesai';
+  else if(n>=s) h='Classmeet sedang berlangsung';
+  else {const d=s-n; h=[[d/864e5|0,'Hari'],[d%864e5/36e5|0,'Jam'],[d%36e5/6e4|0,'Menit']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');}
+  $('cd').innerHTML=h;
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button,section').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); $('t-'+b.dataset.t).classList.add('on'); scrollTo(0,0);
+});
+document.querySelectorAll('.sub button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.sub button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  $('vp').hidden=b.dataset.v!=='vp'; $('vi').hidden=b.dataset.v!=='vi';
+});
+(async()=>{
+  $('jadwal').innerHTML='<tr><th>Lomba</th><th>Hari</th><th>Keterangan</th></tr>'+JADWAL.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  $('osis').innerHTML=OSIS.map(t=>`<p style="margin-bottom:6px">${t}</p>`).join('');
+  $('rules').innerHTML=Object.entries(RULES).map(([n,secs])=>`<details><summary>${n}</summary>${secs.map(([t,l])=>`<p>${t}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</details>`).join('');
+  await load(); render(); cd(); setInterval(cd,30000);
+  setInterval(async()=>{ if(!A&&SB_URL){await load();render();} },20000); // penonton otomatis dapat update
+})();
+
+/* ===== 12. SQL SUPABASE (jalankan sekali di SQL Editor) =====
+create table classmeet (id text primary key, data jsonb);
+alter table classmeet enable row level security;
+create policy "baca" on classmeet for select using (true);
+create policy "tulis" on classmeet for insert with check (true);
+create policy "ubah" on classmeet for update using (true);
+*/
+</script>
+</body>
+</html>
